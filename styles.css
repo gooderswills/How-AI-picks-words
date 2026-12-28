@@ -1,0 +1,33 @@
+.sentence-box {
+    font-size: 25px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: #f4f4f5;
+    border: 1px solid;
+    border-radius: 10px;
+}
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+.word-label {
+    width: 90px;
+}
+.bar-track {
+    flex: 1;
+    height: 22px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    background: blue;
+}
+.pct-label {
+    width: 50px;
+    text-align: right;
+}

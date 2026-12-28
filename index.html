@@ -7,6 +7,45 @@
     <body>
         <div class="title"><h1>How AI Picks Words</h1></div>
 
-        
+        <P>AI doesn't actually know the answer, it guesses the next word based on probability and what it has learnt from training data.</P>
+
+        <div class="sentence-box" id="sentence">Cafes near ___</div>
+
+        <div id="bars"></div>
+
+        <script>
+            const candidates = [
+                {word: "me", prob: 0.85},
+                {word: "you", prob: 0.10},
+                {word: "london", prob: 0.05},
+            ];
+
+            const barsDiv = document.getElementById("bars");
+            const sentenceDiv = document.getElementById("sentence");
+
+            function showWord(word) {
+                sentenceDiv.textContent = `Cafes near ${word}`;
+            }
+
+            function render() {
+                barsDiv.innerHTML = "";
+
+                candidates.forEach(item => {
+                    const pct = (item.prob * 100).toFixed(0);
+                    const row = document.createElement("div");
+                    row.className = "bar-row";
+                    row.onclick = () => showWord(item.word);
+                    row.innerHTML = `
+                        <span class="word-label">${item.word}</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: ${pct}%"></div>
+                        </div>
+                        <span class="pct-label">${pct}%</span>
+                    `;
+                    barsDiv.appendChild(row);
+                });
+            }
+            render();
+        </script>
     </body>
 </html>

@@ -13,21 +13,44 @@
 
         <div id="bars"></div>
 
+        <button id="new-phrase-btn" type="button">New Sentence</button>
+
         <script>
-            const candidates = [
-                {word: "me", prob: 0.85},
-                {word: "you", prob: 0.10},
-                {word: "london", prob: 0.05},
+            const phrases = [
+                {
+                    prompt: "Cafes near",
+                    candidates: [
+                        {word: "me", prob: 0.85},
+                        {word: "you", prob: 0.10},
+                        {word: "london", prob: 0.05},
+                    ],
+                },
+                {
+                    prompt: "Help my cat is",
+                    candidates: [
+                        {word: "ill", prob: 0.75},
+                        {word: "evil", prob: 0.20},
+                        {word: "dancing", prob: 0.05},
+                    ],
+                },
             ];
+            let phraseIndex = 0;
 
             const barsDiv = document.getElementById("bars");
             const sentenceDiv = document.getElementById("sentence");
+            const newPhraseBtn = document.getElementById("new-phrase-btn");
+
+            function currentPhrase() {
+                return phrases[phraseIndex];
+            }
 
             function showWord(word) {
-                sentenceDiv.textContent = `Cafes near ${word}`;
+                sentenceDiv.textContent = `${currentPhrase().prompt} ${word}`;
             }
 
             function render() {
+                const { prompt, candidates } = currentPhrase();
+                sentenceDiv.textContent = `${prompt} ___`;
                 barsDiv.innerHTML = "";
 
                 candidates.forEach(item => {
@@ -45,6 +68,12 @@
                     barsDiv.appendChild(row);
                 });
             }
+
+            newPhraseBtn.addEventListener("click", () => {
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                render();
+            });
+
             render();
         </script>
     </body>
